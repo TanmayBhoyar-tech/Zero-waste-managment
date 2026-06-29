@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2ecc71" />
+      <stop offset="100%" stop-color="#1e8449" />
+    </linearGradient>
+  </defs>
+  <circle cx="110" cy="110" r="90" fill="url(#bg)" />
+  <circle cx="110" cy="110" r="68" fill="#ffffff" opacity="0.95" />
+  <path d="M140 70 L172 102 L140 134" fill="none" stroke="#2ecc71" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M80 150 L48 118 L80 86" fill="none" stroke="#f39c12" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M94 70c18-16 43-16 61 2l17 16" fill="none" stroke="#1e8449" stroke-width="14" stroke-linecap="round"/>
+  <path d="M126 150c-18 16-43 16-61-2l-17-16" fill="none" stroke="#1e8449" stroke-width="14" stroke-linecap="round"/>
+  <path d="M85 85h50" stroke="#2ecc71" stroke-width="10" stroke-linecap="round"/>
+  <path d="M85 135h50" stroke="#2ecc71" stroke-width="10" stroke-linecap="round"/>
+  <path d="M110 60v100" stroke="#2ecc71" stroke-width="10" stroke-linecap="round"/>
+  <path d="M66 112c5 8 12 14 22 16" stroke="#f39c12" stroke-width="8" stroke-linecap="round"/>
+  <path d="M154 108c-5-8-12-14-22-16" stroke="#f39c12" stroke-width="8" stroke-linecap="round"/>
+</svg>

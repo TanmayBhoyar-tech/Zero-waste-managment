@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoCycle - Community Reuse & Donation Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <img src="logo.svg" alt="EcoCycle Logo" style="width: 120px; height: 120px;">
+            </div>
+            <div class="loading-spinner"></div>
+            <p>Building a Greener Tomorrow...</p>
+        </div>
+    </div>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="logo.svg" alt="EcoCycle Logo" class="brand-logo">
+                <span>EcoCycle</span>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="about.html">About</a></li>
+                <li><a href="index.html#marketplace">Marketplace</a></li>
+                <li><a href="index.html#events">Events</a></li>
+                <li><a href="index.html#lost-found">Lost & Found</a></li>
+                <li><a href="admin.html">Dashboard</a></li>
+                <li><a href="#profile" class="btn-primary">Donate Item</a></li>
+                <li class="nav-icons">
+                    <button class="icon-btn profile-btn" id="profileBtn"><i class="fas fa-user-circle"></i></button>
+                </li>
+                <li class="auth-buttons">
+                    <a href="#" class="btn-login" id="loginBtn">Login</a>
+                    <a href="#" class="btn-register" id="registerBtn">Register</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Login/Register Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content glassmorphism">
+            <button class="modal-close" id="closeAuthModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Login</button>
+                <button class="auth-tab" data-tab="register">Register</button>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <h2>Welcome Back</h2>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-form">
+                <h2>Join EcoCycle</h2>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="registerName" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="registerEmail" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="registerPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-primary">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hero Section with Video Background -->
+    <section class="hero">
+        <div class="hero-video-container">
+            <video autoplay muted loop playsinline class="hero-video">
+                <source src="video.webm" type="video/webm">
+            </video>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <span class="hero-label">Community Exchange</span>
+                    <h1>Reuse, Donate & Discover Everyday Essentials</h1>
+                    <p>Join a local network for books, furniture, clothes, electronics, household goods, and food donations to orphanages and shelters.</p>
+                    <div class="hero-buttons">
+                        <a href="#marketplace" class="btn-primary">Browse Items</a>
+                        <a href="#profile" class="btn-secondary">Add Your Item</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div><strong>12,000+</strong> items shared</div>
+                        <div><strong>1,800+</strong> successful donations</div>
+                        <div><strong>200+</strong> community events</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card glassmorphism">
+                    <i class="fas fa-recycle"></i>
+                    <h3 class="counter" data-target="50000">0</h3>
+                    <p>Items Shared</p>
+                </div>
+                <div class="stat-card glassmorphism">
+                    <i class="fas fa-users"></i>
+                    <h3 class="counter" data-target="10000">0</h3>
+                    <p>Happy Customers</p>
+                </div>
+                <div class="stat-card glassmorphism">
+                    <i class="fas fa-leaf"></i>
+                    <h3 class="counter" data-target="95">0</h3>
+                    <p>% Recovery Rate</p>
+                </div>
+                <div class="stat-card glassmorphism">
+                    <i class="fas fa-award"></i>
+                    <h3 class="counter" data-target="15">0</h3>
+                    <p>Years Experience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title">Share What You Have</h2>
+            <div class="categories-grid">
+                <div class="category-card glassmorphism">
+                    <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80" alt="Books and learning materials" class="category-image">
+                    <div class="category-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Books</h3>
+                    <p>Storybooks, textbooks, and educational materials.</p>
+                    <a href="#marketplace" class="category-link">Browse Books <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card glassmorphism">
+                    <img src="https://images.unsplash.com/photo-1493666438817-866a91353ca9?auto=format&fit=crop&w=800&q=80" alt="Furniture for donation" class="category-image">
+                    <div class="category-icon">
+                        <i class="fas fa-couch"></i>
+                    </div>
+                    <h3>Furniture</h3>
+                    <p>Sofas, tables, shelves, and household furniture.</p>
+                    <a href="#marketplace" class="category-link">Browse Furniture <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card glassmorphism">
+                    <img src="https://images.unsplash.com/photo-1520880867055-1e30d1cb001c?auto=format&fit=crop&w=800&q=80" alt="Clothing donation and textiles" class="category-image">
+                    <div class="category-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3>Clothes</h3>
+                    <p>Apparel, shoes, and accessories for every season.</p>
+                    <a href="#marketplace" class="category-link">Browse Clothes <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card glassmorphism">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Electronics sharing" class="category-image">
+                    <div class="category-icon">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <h3>Electronics</h3>
+                    <p>Phones, laptops, appliances, and gadgets.</p>
+                    <a href="#marketplace" class="category-link">Browse Electronics <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card glassmorphism">
+                    <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80" alt="Household items" class="category-image">
+                    <div class="category-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Household</h3>
+                    <p>Kitchenware, decor, tools, and more.</p>
+                    <a href="#marketplace" class="category-link">Browse Household <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card glassmorphism">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80" alt="Wasted food ready for donation" class="category-image">
+                    <div class="category-icon">
+                        <i class="fas fa-carrot"></i>
+                    </div>
+                    <h3>Food Rescue</h3>
+                    <p>Share leftover meals and groceries with orphanages and shelters.</p>
+                    <a href="#notice-board" class="category-link">Donate Food <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marketplace Section -->
+    <section class="marketplace" id="marketplace">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Community Marketplace</h2>
+                    <p>Search, filter, and manage items across books, furniture, clothing, electronics, household goods, and food donations.</p>
+                </div>
+                <div class="marketplace-search">
+                    <input type="text" id="itemSearch" placeholder="Search items, categories, locations...">
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="Books">Books</option>
+                        <option value="Furniture">Furniture</option>
+                        <option value="Clothes">Clothes</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Household">Household</option>
+                        <option value="Food">Food Rescue</option>
+                    </select>
+                </div>
+            </div>
+            <div class="marketplace-grid" id="marketplaceGrid"></div>
+        </div>
+    </section>
+
+    <!-- Food Rescue Section -->
+    <section class="food-rescue">
+        <div class="container">
+            <div class="food-rescue-grid">
+                <div class="food-rescue-card glassmorphism">
+                    <h2>Remaining Food Donation</h2>
+                    <p>Help distribute extra cooked meals and groceries to orphanages and shelters. Track donation missions and volunteers.</p>
+                    <a href="#notice-board" class="btn-primary">Donate Food</a>
+                </div>
+                <div class="food-rescue-card glassmorphism image-card">
+                    <img src="https://images.unsplash.com/photo-1543353071-873f17a7a088?auto=format&fit=crop&w=900&q=80" alt="Surplus food rescue and donation">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="events" id="events">
+        <div class="container">
+            <h2 class="section-title">Upcoming Events</h2>
+            <div class="events-grid">
+                <div class="event-card glassmorphism">
+                    <h3>Community Swap Meet</h3>
+                    <span>June 30 · Local Community Hall</span>
+                    <p>Bring gently used items, meet neighbors, and exchange books, furniture, clothing, and household goods.</p>
+                </div>
+                <div class="event-card glassmorphism">
+                    <h3>Food Rescue Drive</h3>
+                    <span>July 7 · City Kitchen</span>
+                    <p>Volunteer to package leftover meals for orphanages and shelters. Every contribution helps reduce waste and feed families.</p>
+                </div>
+                <div class="event-card glassmorphism">
+                    <h3>Repair & Reuse Workshop</h3>
+                    <span>July 15 · Maker Space</span>
+                    <p>Learn how to repair furniture and electronics, mend clothing, and reuse household items with skilled volunteers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lost and Found Section -->
+    <section class="lost-found" id="lost-found">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Lost & Found Portal</h2>
+                    <p>Report or claim missing community items, from backpacks and gadgets to keys and clothing. Keep the neighborhood connected.</p>
+                </div>
+                <a href="#notice-board" class="btn-secondary">View Lost Items</a>
+            </div>
+            <div class="lost-found-grid">
+                <div class="lost-card glassmorphism">
+                    <h3>Blue Backpack</h3>
+                    <p>Lost near the community library. Contains school supplies and a lunchbox.</p>
+                    <span>Posted 1 day ago</span>
+                </div>
+                <div class="lost-card glassmorphism">
+                    <h3>Silver Tablet</h3>
+                    <p>Found at the farmer's market. Please verify ownership and claim in person.</p>
+                    <span>Posted 3 days ago</span>
+                </div>
+                <div class="lost-card glassmorphism">
+                    <h3>Red Jacket</h3>
+                    <p>Lost in the park near the playground. Warm jacket with a hood.</p>
+                    <span>Posted 5 days ago</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notice Board Section -->
+    <section class="notice-board" id="notice-board">
+        <div class="container">
+            <h2 class="section-title">Community Notice Board</h2>
+            <div class="notice-grid">
+                <div class="notice-card glassmorphism">
+                    <h3>New Donation Drive</h3>
+                    <p>Share reusable items and support local families. Drop-off points are open this weekend at the youth center.</p>
+                </div>
+                <div class="notice-card glassmorphism">
+                    <h3>Safety Guidelines</h3>
+                    <p>Items donated should be clean, working, and in good condition. Food donations must follow hygiene and expiry guidelines.</p>
+                </div>
+                <div class="notice-card glassmorphism">
+                    <h3>Volunteer Signup</h3>
+                    <p>Join our team for sorting events and pick-up runs. Volunteers receive recognition points and community badges.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Management Section -->
+    <section class="profile-management" id="profile">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Profile & Item Management</h2>
+                    <p>Add, edit, delete, and track your shared items. Manage your wishlist and view your profile activity.</p>
+                </div>
+            </div>
+            <div class="profile-grid">
+                <div class="profile-card glassmorphism">
+                    <h3>Your Profile</h3>
+                    <p><strong>Name:</strong> Aisha Patel</p>
+                    <p><strong>Email:</strong> aisha@ecocycle.com</p>
+                    <p><strong>Member since:</strong> January 2025</p>
+                    <p><strong>Total Items Shared:</strong> 24</p>
+                    <a href="#" class="btn-outline">Edit Profile</a>
+                </div>
+                <div class="profile-card glassmorphism">
+                    <h3>Manage Your Items</h3>
+                    <button class="btn-primary" id="addItemBtn">Add New Item</button>
+                    <div class="item-list" id="profileItemList"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Panel -->
+    <div class="chat-panel" id="chatPanel">
+        <div class="chat-header">
+            <h3>Community Chat</h3>
+            <button id="closeChat"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chat-body">
+            <div class="chat-message received"><span>Welcome! Ask about picking up or donating items.</span></div>
+            <div class="chat-message sent"><span>Hi! How can I donate clothes today?</span></div>
+            <div class="chat-message received"><span>You can add a listing in the profile section and we’ll connect you with nearby donors.</span></div>
+        </div>
+        <div class="chat-input">
+            <input type="text" placeholder="Type a message...">
+            <button class="btn-primary">Send</button>
+        </div>
+    </div>
+
+    <!-- Carbon Footprint Calculator -->
+    <section class="carbon-calculator">
+        <div class="container">
+            <h2 class="section-title">Your Environmental Impact</h2>
+            <div class="carbon-content glassmorphism">
+                <div class="carbon-info">
+                    <h3>Carbon Footprint Saved</h3>
+                    <div class="carbon-counter">
+                        <span class="counter" data-target="1250">0</span>
+                        <span class="carbon-unit">kg CO₂</span>
+                    </div>
+                    <p>That's equivalent to planting <span class="counter" data-target="56">0</span> trees!</p>
+                </div>
+                <div class="carbon-visual">
+                    <div class="carbon-circle">
+                        <svg viewBox="0 0 36 36">
+                            <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#e0e0e0" stroke-width="3"/>
+                            <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#2ecc71" stroke-width="3" stroke-dasharray="75, 100" class="carbon-progress"/>
+                        </svg>
+                        <div class="carbon-percentage">75%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reward Points & Badges -->
+    <section class="rewards">
+        <div class="container">
+            <h2 class="section-title">Rewards & Achievements</h2>
+            <div class="rewards-grid">
+                <div class="reward-card glassmorphism">
+                    <div class="reward-points">
+                        <i class="fas fa-star"></i>
+                        <span>2,450</span>
+                    </div>
+                    <h3>Your Points</h3>
+                    <p>Earn points by sharing items and referring friends</p>
+                    <a href="#" class="btn-primary">Redeem Points</a>
+                </div>
+                <div class="badges-card glassmorphism">
+                    <h3>Your Badges</h3>
+                    <div class="badges-list">
+                        <div class="badge earned">
+                            <i class="fas fa-seedling"></i>
+                            <span>Eco Starter</span>
+                        </div>
+                        <div class="badge earned">
+                            <i class="fas fa-tree"></i>
+                            <span>Tree Hugger</span>
+                        </div>
+                        <div class="badge earned">
+                            <i class="fas fa-globe-americas"></i>
+                            <span>Planet Saver</span>
+                        </div>
+                        <div class="badge locked">
+                            <i class="fas fa-lock"></i>
+                            <span>Sharing Master</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaderboard -->
+    <section class="leaderboard">
+        <div class="container">
+            <h2 class="section-title">Top Contributors</h2>
+            <div class="leaderboard-list glassmorphism">
+                <div class="leaderboard-item">
+                    <div class="rank gold">1</div>
+                    <div class="user-info">
+                        <div class="user-avatar">SM</div>
+                        <div class="user-details">
+                            <h4>Sarah Mitchell</h4>
+                            <p>1,250 points</p>
+                        </div>
+                    </div>
+                    <div class="user-achievements">
+                        <i class="fas fa-medal"></i>
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="rank silver">2</div>
+                    <div class="user-info">
+                        <div class="user-avatar">JD</div>
+                        <div class="user-details">
+                            <h4>James Davis</h4>
+                            <p>1,180 points</p>
+                        </div>
+                    </div>
+                    <div class="user-achievements">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="rank bronze">3</div>
+                    <div class="user-info">
+                        <div class="user-avatar">EP</div>
+                        <div class="user-details">
+                            <h4>Emily Parker</h4>
+                            <p>1,050 points</p>
+                        </div>
+                    </div>
+                    <div class="user-achievements">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="rank">4</div>
+                    <div class="user-info">
+                        <div class="user-avatar">MR</div>
+                        <div class="user-details">
+                            <h4>Michael Roberts</h4>
+                            <p>980 points</p>
+                        </div>
+                    </div>
+                    <div class="user-achievements">
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="rank">5</div>
+                    <div class="user-info">
+                        <div class="user-avatar">LW</div>
+                        <div class="user-details">
+                            <h4>Lisa Wang</h4>
+                            <p>920 points</p>
+                        </div>
+                    </div>
+                    <div class="user-achievements">
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Before vs After Impact -->
+    <section class="impact">
+        <div class="container">
+            <h2 class="section-title">Before & After Impact</h2>
+            <div class="impact-grid">
+                <div class="impact-card glassmorphism before">
+                    <div class="impact-icon">
+                        <i class="fas fa-trash-alt"></i>
+                    </div>
+                    <h3>Before Sharing</h3>
+                    <ul>
+                        <li><i class="fas fa-times"></i> Unused items in landfills</li>
+                        <li><i class="fas fa-times"></i> Toxic chemicals leaching</li>
+                        <li><i class="fas fa-times"></i> Resource depletion</li>
+                        <li><i class="fas fa-times"></i> Carbon emissions</li>
+                    </ul>
+                </div>
+                <div class="impact-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="impact-card glassmorphism after">
+                    <div class="impact-icon">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                    <h3>After Sharing</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Materials recovered</li>
+                        <li><i class="fas fa-check"></i> Environment protected</li>
+                        <li><i class="fas fa-check"></i> Resources conserved</li>
+                        <li><i class="fas fa-check"></i> Carbon footprint reduced</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Green Tip of the Day -->
+    <section class="green-tip">
+        <div class="container">
+            <div class="tip-card glassmorphism">
+                <div class="tip-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <div class="tip-content">
+                    <h3>Green Tip of the Day</h3>
+                    <p>Before throwing away old electronics, check if they can be repaired or refurbished. Extending the life of your devices by just 1-2 years can significantly reduce your carbon footprint!</p>
+                </div>
+                <div class="tip-date">
+                    <span id="currentDate"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories Carousel -->
+    <section class="success-stories">
+        <div class="container">
+            <h2 class="section-title">Success Stories</h2>
+            <div class="stories-carousel">
+                <div class="story-card glassmorphism active">
+                    <div class="story-image">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="story-content">
+                        <h3>TechCorp Goes Green</h3>
+                        <p>"We shared over 500 office supplies and support items with local nonprofits. The platform made it easy to coordinate every pickup."</p>
+                        <div class="story-author">
+                            <span>TechCorp Inc.</span>
+                            <span>Corporate Partner</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-card glassmorphism">
+                    <div class="story-image">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <div class="story-content">
+                        <h3>University Initiative</h3>
+                        <p>"Our campus drive collected 1,200 books, clothes, and household items. Students earned rewards while helping the local community."</p>
+                        <div class="story-author">
+                            <span>State University</span>
+                            <span>Educational Partner</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-card glassmorphism">
+                    <div class="story-image">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="story-content">
+                        <h3>Community Impact</h3>
+                        <p>"Our neighborhood sharing program matched over 400 families with donated essentials in just 6 months."</p>
+                        <div class="story-author">
+                            <span>Green Neighborhood</span>
+                            <span>Community Group</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-dots">
+                <span class="dot active" data-slide="0"></span>
+                <span class="dot" data-slide="1"></span>
+                <span class="dot" data-slide="2"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose EcoCycle?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Data Security</h3>
+                    <p>Complete data protection and secure handling of your devices to protect your sensitive information.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Free Pickup</h3>
+                    <p>Convenient doorstep pickup service for your donated items. Schedule online and we'll handle every step.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>Certified Process</h3>
+                    <p>Our reuse and donation process is certified and complies with sustainable community standards.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3>Best Value</h3>
+                    <p>Get competitive prices for your working electronic devices. We assess and pay fairly.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <h3>Eco-Friendly</h3>
+                    <p>Zero landfill policy. We ensure maximum material recovery and minimal environmental impact.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Round-the-clock customer support to answer your questions and assist with pickup scheduling.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Create a Free Profile</h3>
+                        <p>Sign up to join the community sharing platform and start posting your items.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>List Your Item</h3>
+                        <p>Add details about books, furniture, clothes, electronics, household goods, or food donations.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Connect with Neighbors</h3>
+                        <p>Receive messages, schedule pickups, and help local families directly through the platform.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Share and Support</h3>
+                        <p>Track your donations and earn community recognition for every item and meal shared.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Share Item Section -->
+    <section class="schedule" id="schedule">
+        <div class="container">
+            <h2 class="section-title">Share an Item</h2>
+            <div class="schedule-form">
+                <form id="pickupForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required placeholder="john@example.com">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="+1 234 567 8900">
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Pickup Address</label>
+                            <input type="text" id="address" name="address" required placeholder="123 Main Street">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">Preferred Date</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Preferred Time</label>
+                            <select id="time" name="time" required>
+                                <option value="">Select Time Slot</option>
+                                <option value="9am-12pm">9:00 AM - 12:00 PM</option>
+                                <option value="12pm-3pm">12:00 PM - 3:00 PM</option>
+                                <option value="3pm-6pm">3:00 PM - 6:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="items">Item Details</label>
+                        <textarea id="items" name="items" rows="4" required placeholder="Describe the item(s) you are sharing (books, furniture, clothes, electronics, household goods, food donations, etc.)"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Submit Listing</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Excellent service! They picked up my old electronics the next day and I received payment immediately. Highly recommended!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SM</div>
+                        <div class="author-info">
+                            <h4>Sarah Mitchell</h4>
+                            <p>Business Owner</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"I love that they ensure data security before recycling. The process was smooth and their team was very professional."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JD</div>
+                        <div class="author-info">
+                            <h4>James Davis</h4>
+                            <p>IT Manager</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">"Great initiative for the environment. Easy to use platform and they accept all types of electronic waste."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">EP</div>
+                        <div class="author-info">
+                            <h4>Emily Parker</h4>
+                            <p>Environmental Activist</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-brand">
+                        <img src="logo.svg" alt="EcoCycle Logo" class="brand-logo">
+                        <span>EcoCycle</span>
+                    </div>
+                    <p>Leading the way in community reuse, donation, and sustainable sharing for a brighter future.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Item Sharing</a></li>
+                        <li><a href="#">Data Protection</a></li>
+                        <li><a href="#">Corporate Solutions</a></li>
+                        <li><a href="#">Buy Back Program</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Green Street, Eco City</li>
+                        <li><i class="fas fa-phone"></i> +1 234 567 8900</li>
+                        <li><i class="fas fa-envelope"></i> info@ecocycle.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EcoCycle. All rights reserved. | Designed for a Greener Tomorrow</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="bottom-action-panel">
+        <button class="icon-btn notify-btn" id="notifyBtn"><i class="fas fa-bell"></i><span class="action-count">5</span></button>
+        <button class="icon-btn chat-btn" id="chatBtn"><i class="fas fa-comments"></i></button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

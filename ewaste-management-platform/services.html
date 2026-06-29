@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - EcoCycle Community Sharing</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="logo.svg" alt="EcoCycle Logo" class="brand-logo">
+                <span>EcoCycle</span>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="index.html#marketplace">Marketplace</a></li>
+                <li><a href="index.html#events">Events</a></li>
+                <li><a href="index.html#lost-found">Lost & Found</a></li>
+                <li><a href="admin.html">Dashboard</a></li>
+                <li><a href="#profile" class="btn-primary">Donate Item</a></li>
+                <li class="nav-icons">
+                    <button class="icon-btn notify-btn" id="notifyBtn"><i class="fas fa-bell"></i><span class="action-count">5</span></button>
+                    <button class="icon-btn chat-btn" id="chatBtn"><i class="fas fa-comments"></i></button>
+                    <button class="icon-btn profile-btn" id="profileBtn"><i class="fas fa-user-circle"></i></button>
+                </li>
+                <li class="auth-buttons">
+                    <a href="#" class="btn-login" id="loginBtn">Login</a>
+                    <a href="#" class="btn-register" id="registerBtn">Register</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Services</h1>
+            <p>Community-driven donation, pickup, event, and sharing solutions for everyday items and food rescue.</p>
+        </div>
+    </section>
+
+    <!-- Services Overview -->
+    <section class="services-overview">
+        <div class="container">
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3>Item Donations</h3>
+                    <p>Donate books, furniture, clothes, electronics, household goods, and support food rescue for orphanages and shelters.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Easy item listings</li>
+                        <li><i class="fas fa-check"></i> Local pickup coordination</li>
+                        <li><i class="fas fa-check"></i> Donation tracking</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Community Support</h3>
+                    <p>Volunteer, connect, and manage shared items within your neighborhood to reduce waste and support local families.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Neighborhood events</li>
+                        <li><i class="fas fa-check"></i> Lost & found support</li>
+                        <li><i class="fas fa-check"></i> Wishlist coordination</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Corporate Solutions</h3>
+                    <p>Tailored donation and reuse programs for businesses of all sizes. From regular pickups to item redistribution and community partnerships.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Custom pickup schedules</li>
+                        <li><i class="fas fa-check"></i> Bulk donation discounts</li>
+                        <li><i class="fas fa-check"></i> Detailed reporting</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3>Buy Back Program</h3>
+                    <p>Get paid for your working electronic devices. We assess the value and offer competitive prices for devices in good condition.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Fair market value assessment</li>
+                        <li><i class="fas fa-check"></i> Instant quotes available</li>
+                        <li><i class="fas fa-check"></i> Multiple payment options</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-truck-loading"></i>
+                    </div>
+                    <h3>Bulk Collection</h3>
+                    <p>Specialized service for large quantities of reusable items. Ideal for offices, schools, and organizations with bulk donations.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> On-site collection</li>
+                        <li><i class="fas fa-check"></i> Equipment provided</li>
+                        <li><i class="fas fa-check"></i> Priority scheduling</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Educational Programs</h3>
+                    <p>Workshops and seminars on sharing, reuse, and community giving. We educate residents and organizations about reducing waste together.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> School programs</li>
+                        <li><i class="fas fa-check"></i> Corporate training</li>
+                        <li><i class="fas fa-check"></i> Community workshops</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accepted Items -->
+    <section class="accepted-items">
+        <div class="container">
+            <h2 class="section-title">Items We Accept</h2>
+            <div class="items-grid">
+                <div class="item-category">
+                    <h3><i class="fas fa-desktop"></i> Computers</h3>
+                    <ul>
+                        <li>Laptops & Desktops</li>
+                        <li>Monitors & Screens</li>
+                        <li>Keyboards & Mice</li>
+                        <li>Printers & Scanners</li>
+                    </ul>
+                </div>
+                <div class="item-category">
+                    <h3><i class="fas fa-mobile-alt"></i> Mobile Devices</h3>
+                    <ul>
+                        <li>Smartphones</li>
+                        <li>Tablets</li>
+                        <li>Wearables</li>
+                        <li>Chargers & Cables</li>
+                    </ul>
+                </div>
+                <div class="item-category">
+                    <h3><i class="fas fa-tv"></i> Entertainment</h3>
+                    <ul>
+                        <li>Televisions</li>
+                        <li>Gaming Consoles</li>
+                        <li>Audio Equipment</li>
+                        <li>Set-top Boxes</li>
+                    </ul>
+                </div>
+                <div class="item-category">
+                    <h3><i class="fas fa-battery-full"></i> Batteries</h3>
+                    <ul>
+                        <li>Laptop Batteries</li>
+                        <li>Phone Batteries</li>
+                        <li>Power Banks</li>
+                        <li>Rechargeable Batteries</li>
+                    </ul>
+                </div>
+                <div class="item-category">
+                    <h3><i class="fas fa-plug"></i> Accessories</h3>
+                    <ul>
+                        <li>Cables & Wires</li>
+                        <li>Adapters</li>
+                        <li>Memory Cards</li>
+                        <li>External Drives</li>
+                    </ul>
+                </div>
+                <div class="item-category">
+                    <h3><i class="fas fa-microchip"></i> Components</h3>
+                    <ul>
+                        <li>Motherboards</li>
+                        <li>RAM & Processors</li>
+                        <li>Graphics Cards</li>
+                        <li>Hard Drives</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process">
+        <div class="container">
+            <h2 class="section-title">Our Recycling Process</h2>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-icon">
+                        <i class="fas fa-box-open"></i>
+                    </div>
+                    <h3>Collection</h3>
+                    <p>We collect your shared items through scheduled pickups or drop-off at our facility.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-icon">
+                        <i class="fas fa-sort-amount-down"></i>
+                    </div>
+                    <h3>Sorting</h3>
+                    <p>Devices are sorted by type and condition for appropriate processing.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-icon">
+                        <i class="fas fa-eraser"></i>
+                    </div>
+                    <h3>Data Protection</h3>
+                    <p>All sensitive information is securely sanitized using certified methods.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Dismantling</h3>
+                    <p>Devices are carefully dismantled to separate components.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-icon">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                    <h3>Donation</h3>
+                    <p>Items are sorted and sent to local groups for reuse whenever possible.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing">
+        <div class="container">
+            <h2 class="section-title">Pricing</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Individual</h3>
+                        <div class="price">Free</div>
+                        <p>For personal donations and sharing</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Free pickup (5+ items)</li>
+                        <li><i class="fas fa-check"></i> Data protection included</li>
+                        <li><i class="fas fa-check"></i> Donation certificate</li>
+                        <li><i class="fas fa-check"></i> Online tracking</li>
+                    </ul>
+                    <a href="index.html#schedule" class="btn-outline">Get Started</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">Popular</div>
+                    <div class="pricing-header">
+                        <h3>Business</h3>
+                        <div class="price">Custom</div>
+                        <p>Tailored for organizations</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Regular scheduled pickups</li>
+                        <li><i class="fas fa-check"></i> Priority service</li>
+                        <li><i class="fas fa-check"></i> Detailed reporting</li>
+                        <li><i class="fas fa-check"></i> Dedicated account manager</li>
+                        <li><i class="fas fa-check"></i> Volume discounts</li>
+                    </ul>
+                    <a href="contact.html" class="btn-primary">Contact Us</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Enterprise</h3>
+                        <div class="price">Custom</div>
+                        <p>For large-scale operations</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> On-site collection</li>
+                        <li><i class="fas fa-check"></i> IT asset disposition</li>
+                        <li><i class="fas fa-check"></i> Compliance documentation</li>
+                        <li><i class="fas fa-check"></i> Buy-back options</li>
+                        <li><i class="fas fa-check"></i> Custom solutions</li>
+                    </ul>
+                    <a href="contact.html" class="btn-outline">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-brand">
+                        <img src="logo.svg" alt="EcoCycle Logo" class="brand-logo">
+                        <span>EcoCycle</span>
+                    </div>
+                    <p>Leading the way in community reuse, donation, and sustainable sharing for a brighter future.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Item Sharing</a></li>
+                        <li><a href="#">Data Protection</a></li>
+                        <li><a href="#">Corporate Solutions</a></li>
+                        <li><a href="#">Buy Back Program</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Green Street, Eco City</li>
+                        <li><i class="fas fa-phone"></i> +1 234 567 8900</li>
+                        <li><i class="fas fa-envelope"></i> info@ecocycle.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EcoCycle. All rights reserved. | Designed for a Greener Tomorrow</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
